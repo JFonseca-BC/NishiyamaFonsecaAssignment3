@@ -1152,6 +1152,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterLocomotion
   inputActions: {fileID: -944628639613478452, guid: f04ed884be07f1a4290da4552ab5cc84, type: 3}
   inputDampTime: 0.05
+  cameraObject: {fileID: 1165879738}
 --- !u!114 &1045878018
 MonoBehaviour:
   m_ObjectHideFlags: 0

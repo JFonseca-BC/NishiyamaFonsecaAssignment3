@@ -126,7 +126,7 @@ GameObject:
   - component: {fileID: 2911101122252001832}
   - component: {fileID: 2827536287277423988}
   m_Layer: 3
-  m_Name: FaceNorth
+  m_Name: FaceWest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -180,7 +180,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 773f8a3c33683b447aa24361316529ce, type: 2}
+  - {fileID: 2100000, guid: 9c44d50964de41247891070a8099ec34, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -239,7 +239,7 @@ GameObject:
   - component: {fileID: 6493508104343863018}
   - component: {fileID: 1697084703962254054}
   m_Layer: 3
-  m_Name: FaceEast
+  m_Name: FaceNorth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -293,7 +293,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fad1dafb2c8978244aa141ac75ed3f17, type: 2}
+  - {fileID: 2100000, guid: 773f8a3c33683b447aa24361316529ce, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -352,7 +352,7 @@ GameObject:
   - component: {fileID: 302624429987272953}
   - component: {fileID: 6904369999993761247}
   m_Layer: 3
-  m_Name: FaceWest
+  m_Name: FaceSouth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -406,7 +406,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9c44d50964de41247891070a8099ec34, type: 2}
+  - {fileID: 2100000, guid: 946dcc12382316545863f1c0b9aca12d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -465,7 +465,7 @@ GameObject:
   - component: {fileID: 5486973291105994452}
   - component: {fileID: 4180909892475814824}
   m_Layer: 3
-  m_Name: FaceSouth
+  m_Name: FaceEast
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -519,7 +519,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 946dcc12382316545863f1c0b9aca12d, type: 2}
+  - {fileID: 2100000, guid: fad1dafb2c8978244aa141ac75ed3f17, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -593,7 +593,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 4.5, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6376115184623842805}

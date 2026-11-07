@@ -55,11 +55,11 @@ public class TextureTiler : MonoBehaviour
     {
         switch (faceName)
         {
-            case "FaceSouth":
-            case "FaceNorth":
-                return new Vector2(scale.z, scale.y);
             case "FaceEast":
             case "FaceWest":
+                return new Vector2(scale.z, scale.y);
+            case "FaceNorth":
+            case "FaceSouth":
                 return new Vector2(scale.x, scale.y);
             case "Top":
                 return new Vector2(scale.x, scale.z);

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Cinemachine;
 
 public class CharacterLocomotion : MonoBehaviour
 {
@@ -8,6 +9,10 @@ public class CharacterLocomotion : MonoBehaviour
 
     [Header("Locomotion Settings")]
     [SerializeField] float inputDampTime = 0.05f;
+
+    [Header("Camera Settings")]
+    [SerializeField] GameObject cameraObject;
+    CinemachinePanTilt panTilt;
 
     Collider playerCollider;
     LayerMask wallMask;
@@ -35,6 +40,8 @@ public class CharacterLocomotion : MonoBehaviour
         sprintAction = playerMap.FindAction("Sprint");
         phaseAction = playerMap.FindAction("TogglePhase");
         restartAction = playerMap.FindAction("Restart");
+
+        panTilt = cameraObject?.GetComponent<CinemachinePanTilt>();
     }
 
     void OnEnable()
@@ -94,6 +101,12 @@ public class CharacterLocomotion : MonoBehaviour
         {
             transform.position = spawnPoint;
             transform.rotation = Quaternion.identity;
+
+            if (panTilt != null)
+            {
+                panTilt.PanAxis.Value = 0f;
+                panTilt.TiltAxis.Value = 0f;
+            }
         }
     }
 }

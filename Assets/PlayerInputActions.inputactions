@@ -7,9 +7,19 @@
             "id": "d252aab5-5291-4d42-bd89-dd4f3935d7f6",
             "actions": [
                 {
-                    "name": "Look",
+                    "name": "Look (Mouse)",
                     "type": "Value",
                     "id": "e1ce3f1f-7623-40d9-931b-e95d0abd7574",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "Look (Gamepad)",
+                    "type": "Value",
+                    "id": "4cad9e1c-aaa6-403d-bd13-69319bc7b945",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
@@ -65,18 +75,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Look",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "7155bfa5-54c7-47c2-a2a8-fa712f2c1db7",
-                    "path": "<Gamepad>/rightStick",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Look",
+                    "action": "Look (Mouse)",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -220,6 +219,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "TogglePhase",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b3a38c98-772e-42ad-9fb5-79a5bc5a3fe8",
+                    "path": "<Gamepad>/rightStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Look (Gamepad)",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -9,21 +9,32 @@ public class CharacterLocomotion : MonoBehaviour
     [Header("Locomotion Settings")]
     [SerializeField] float inputDampTime = 0.05f;
 
+    Collider playerCollider;
+    LayerMask wallMask;
     Animator animator;
     InputAction moveAction;
     InputAction sprintAction;
+    InputAction phaseAction;
+    InputAction restartAction;
 
     Vector2 input;
+    Vector3 spawnPoint = new Vector3(1f, 0f, -8f);
     bool isRunning = false;
+    bool canPhase = false;
 
     void Awake()
     {
+        playerCollider = GetComponent<Collider>();
+        wallMask = LayerMask.GetMask("Walls");
+        
         animator = GetComponent<Animator>();
 
         // Cache the actions from the "Player" map
         var playerMap = inputActions.FindActionMap("Player");
         moveAction = playerMap.FindAction("Movement");
         sprintAction = playerMap.FindAction("Sprint");
+        phaseAction = playerMap.FindAction("TogglePhase");
+        restartAction = playerMap.FindAction("Restart");
     }
 
     void OnEnable()
@@ -31,6 +42,8 @@ public class CharacterLocomotion : MonoBehaviour
         // Enable the actions when the GameObject is active
         moveAction?.Enable();
         sprintAction?.Enable();
+        phaseAction?.Enable();
+        restartAction?.Enable();
     }
 
     void OnDisable()
@@ -38,6 +51,8 @@ public class CharacterLocomotion : MonoBehaviour
         // Disable the actions when the GameObject is inactive
         moveAction?.Disable();
         sprintAction?.Disable();
+        phaseAction?.Disable();
+        restartAction?.Disable();
     }
 
     void Update()
@@ -57,6 +72,28 @@ public class CharacterLocomotion : MonoBehaviour
             // Lower aiming animation when running. Aimlayer is on layer 1
             animator.SetLayerWeight(1, isRunning ? 0f : 1f);
             animator.SetBool("IsRunning", isRunning);
+        }
+
+        if (phaseAction.WasPressedThisFrame())
+        {
+            if (playerCollider != null)
+            {
+                canPhase = !canPhase;
+                if (canPhase)
+                {
+                    playerCollider.excludeLayers = wallMask;
+                }
+                else
+                {
+                    playerCollider.excludeLayers = ~wallMask;
+                }
+            }
+        }
+
+        if (restartAction.WasPressedThisFrame())
+        {
+            transform.position = spawnPoint;
+            transform.rotation = Quaternion.identity;
         }
     }
 }

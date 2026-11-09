@@ -39,7 +39,6 @@ public class CharacterLocomotion : MonoBehaviour
         moveAction = playerMap.FindAction("Movement");
         sprintAction = playerMap.FindAction("Sprint");
         phaseAction = playerMap.FindAction("TogglePhase");
-        restartAction = playerMap.FindAction("Restart");
 
         panTilt = cameraObject?.GetComponent<CinemachinePanTilt>();
     }
@@ -50,7 +49,7 @@ public class CharacterLocomotion : MonoBehaviour
         moveAction?.Enable();
         sprintAction?.Enable();
         phaseAction?.Enable();
-        restartAction?.Enable();
+        ResetManager.OnReset += ResetPlayer;
     }
 
     void OnDisable()
@@ -59,7 +58,7 @@ public class CharacterLocomotion : MonoBehaviour
         moveAction?.Disable();
         sprintAction?.Disable();
         phaseAction?.Disable();
-        restartAction?.Disable();
+        ResetManager.OnReset -= ResetPlayer;
     }
 
     void Update()
@@ -96,17 +95,17 @@ public class CharacterLocomotion : MonoBehaviour
                 }
             }
         }
+    }
 
-        if (restartAction.WasPressedThisFrame())
+    void ResetPlayer()
+    {
+        transform.position = spawnPoint;
+        transform.rotation = Quaternion.identity;
+
+        if (panTilt != null)
         {
-            transform.position = spawnPoint;
-            transform.rotation = Quaternion.identity;
-
-            if (panTilt != null)
-            {
-                panTilt.PanAxis.Value = 0f;
-                panTilt.TiltAxis.Value = 0f;
-            }
+            panTilt.PanAxis.Value = 0f;
+            panTilt.TiltAxis.Value = 0f;
         }
     }
 }

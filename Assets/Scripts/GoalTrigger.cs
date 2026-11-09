@@ -5,20 +5,42 @@ public class GoalTrigger : MonoBehaviour
     [SerializeField] private Transform canvas;
     [SerializeField] private GameObject goalPromptPrefab;
 
+    [SerializeField] private GameObject goalPrompt = null;
+
     private bool goalPromptShown = false;
 
-    private void Awake()
+    void Awake()
     {
         canvas = GameObject.Find("Canvas").transform;
     }
 
-    private void OnTriggerEnter(Collider other)
+    void OnEnable()
     {
-        if(other.tag == "Player" && goalPromptShown == false) {
+        ResetManager.OnReset += ResetGoal;
+    }
+
+    void OnDisable()
+    {
+        ResetManager.OnReset -= ResetGoal;
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if(other.tag == "Player" && goalPromptShown == false && GameObject.FindGameObjectsWithTag("CaughtPrompt").Length == 0) {
             Debug.Log("Player Goal!");
-            Instantiate(goalPromptPrefab, canvas);
+            goalPrompt = Instantiate(goalPromptPrefab, canvas);
 
             goalPromptShown = true;
+        }
+    }
+
+    void ResetGoal()
+    {
+        if (goalPromptShown)
+        {   
+            Destroy(goalPrompt);
+            goalPromptShown = false;
+            goalPrompt = null;
         }
     }
 }

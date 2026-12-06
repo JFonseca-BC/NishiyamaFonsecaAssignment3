@@ -220,7 +220,7 @@ public class MazeStateManager : MonoBehaviour
 
         if (AudioController != null)
         {
-            AudioController.SwitchMusic();
+            AudioController.SetTimeOfDayMusic(isDaytime);
         }
 
         SaveState();
@@ -230,14 +230,12 @@ public class MazeStateManager : MonoBehaviour
     {
         isFoggy = !isFoggy;
         ApplyFogVisuals();
-        // TODO: Implement fog music volume adjustment
-        SaveState();
-    }
 
-    public void ToggleFlashlight()
-    {
-        flashlightOn = !flashlightOn;
-        ApplyFlashlightVisuals();
+        if (AudioController != null)
+        {
+            AudioController.SetFogAudio(isFoggy);
+        }
+
         SaveState();
     }
 
@@ -246,6 +244,19 @@ public class MazeStateManager : MonoBehaviour
         ApplyDayNightVisuals();
         ApplyFogVisuals();
         ApplyFlashlightVisuals();
+
+        if (AudioController != null)
+        {
+            AudioController.SetTimeOfDayMusic(isDaytime);
+            AudioController.SetFogAudio(isFoggy);
+        }
+    }
+
+    public void ToggleFlashlight()
+    {
+        flashlightOn = !flashlightOn;
+        ApplyFlashlightVisuals();
+        SaveState();
     }
 
     private void ApplyDayNightVisuals()

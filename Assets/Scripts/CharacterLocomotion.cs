@@ -83,6 +83,8 @@ public class CharacterLocomotion : MonoBehaviour
         FlashlightAction?.Disable();
         TimeOfDayAction?.Disable();
         ResetManager.OnReset -= ResetPlayer;
+
+        audioController?.UpdateWalkingSFX(false, false);
     }
 
     void Update()
@@ -104,6 +106,10 @@ public class CharacterLocomotion : MonoBehaviour
             animator.SetBool("IsRunning", isRunning);
         }
 
+        // Play footsteps when moving via WASD or auto-sprinting
+        bool isMoving = isRunning || input.sqrMagnitude > 0.01f;
+        audioController?.UpdateWalkingSFX(isMoving, isRunning);
+
         if (phaseAction.WasPressedThisFrame())
         {
             if (playerCollider != null)
@@ -120,34 +126,42 @@ public class CharacterLocomotion : MonoBehaviour
             }
         }
 
+        MazeStateManager stateManager = MazeStateManager.instance != null
+            ? MazeStateManager.instance
+            : mazeStateManager;
+
         if (ResetScoreAction.WasPressedThisFrame())
         {
-            mazeStateManager.ResetScore();
+            stateManager?.ResetScore();
         }
 
         if (ToggleMusicAction.WasPressedThisFrame())
         {
-            audioController.ToggleLevelMusic();
+            audioController?.ToggleLevelMusic();
         }
 
         if (ToggleFogAction.WasPressedThisFrame())
         {
-            mazeStateManager.ToggleFog();
+            stateManager?.ToggleFog();
         }
 
         if (FlashlightAction.WasPressedThisFrame())
         {
-            mazeStateManager.ToggleFlashlight();
+            stateManager?.ToggleFlashlight();
         }
 
         if (TimeOfDayAction.WasPressedThisFrame())
         {
-            mazeStateManager.SwitchDayNight();
+            stateManager?.SwitchDayNight();
         }
     }
 
     void ResetPlayer()
     {
+        isRunning = false;
+        animator.SetBool("IsRunning", false);
+        animator.SetLayerWeight(1, 1f);
+        audioController?.UpdateWalkingSFX(false, false);
         transform.position = spawnPoint;
         transform.rotation = Quaternion.identity;
 

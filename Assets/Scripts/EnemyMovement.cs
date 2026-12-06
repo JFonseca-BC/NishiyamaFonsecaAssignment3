@@ -26,6 +26,14 @@ public class EnemyMovement : MonoBehaviour
         agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
     }
 
+    void Start()
+    {
+        if (AudioController.aCtrl != null)
+        {
+            AudioController.aCtrl.RegisterEnemy(transform, player);
+        }
+    }
+
     void OnEnable()
     {
         ResetManager.OnReset += ResetEnemy;

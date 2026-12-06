@@ -14,7 +14,6 @@ public class AudioController : MonoBehaviour
    
     private AudioSource levelMusic;
     private int currentTrack;
-    private Coroutine fadeRoutine;
 
     private int DayTrack = 0;
     private int NightTrack = 1;
@@ -27,8 +26,7 @@ public class AudioController : MonoBehaviour
 
         if (aCtrl == null)
         {
-            levelMusic = musicTracks[currentTrack].GetComponent<AudioSource>();
-            levelMusic.loop = true;
+            setLevelMusic(currentTrack);
             aCtrl = this;
         }
     }
@@ -53,9 +51,46 @@ public class AudioController : MonoBehaviour
     }
 
 
+    private void stopMusic()
+    {
+        if (levelMusic.isPlaying)
+        {
+            levelMusic.Stop();
+        }
+    }
+    private void playMusic()
+    {
+        if (!levelMusic.isPlaying)
+        {
+            levelMusic.Play();
+        }
+    }
+    private void setLevelMusic(int trackIndex)
+    {
+        if (trackIndex >= 0 && trackIndex < musicTracks.Length)
+        {
+            levelMusic = musicTracks[trackIndex].GetComponent<AudioSource>();
+            levelMusic.loop = true;
+        }
+        else
+        {
+            Debug.LogWarning("Invalid track index: " + trackIndex);
+        }
+    }
     public void SwitchMusic()
     {
-        // TODO: Sswitch day and night track depending on current track, fade in and out
+        // TODO: Add fade in out
+        stopMusic();
+        if (currentTrack == DayTrack)
+        {
+            currentTrack = NightTrack;
+        }
+        else
+        {
+            currentTrack = DayTrack;
+        }
+        setLevelMusic(currentTrack);
+        playMusic();
     }
     public void ToggleLevelMusic()
     {

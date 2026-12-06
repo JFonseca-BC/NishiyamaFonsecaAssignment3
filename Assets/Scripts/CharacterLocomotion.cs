@@ -156,6 +156,16 @@ public class CharacterLocomotion : MonoBehaviour
         }
     }
 
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (collision.collider.tag == "Wall")
+        {
+            Debug.Log("HIT WALL");
+            audioController.PlayCollisionSFX();
+        }
+    }
+
     void ResetPlayer()
     {
         isRunning = false;

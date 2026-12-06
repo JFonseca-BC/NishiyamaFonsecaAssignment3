@@ -83,8 +83,7 @@ public class EnemyMovement : MonoBehaviour
     {
         agent.velocity = Vector3.zero; 
         agent.ResetPath();
-        
-        transform.position = spawnPoint;
+        agent.Warp(spawnPoint);
 
         if (playerFound == true)
         {   

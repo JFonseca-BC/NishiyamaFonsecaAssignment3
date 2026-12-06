@@ -35,4 +35,9 @@ public class ResetManager : MonoBehaviour
             OnReset?.Invoke();
         }
     }
+
+    public void CallReset()
+    {
+        OnReset?.Invoke();
+    }
 }

@@ -6,6 +6,8 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private Transform canvas;
     [SerializeField] private GameObject catchPromptPrefab;
     [SerializeField] private Transform player;
+    [SerializeField] private AudioController audioController;
+
 
     Animator animator;
     NavMeshAgent agent;
@@ -14,6 +16,8 @@ public class EnemyMovement : MonoBehaviour
 
     bool playerFound = false;
     bool playerGoal = false;
+    int enemyHP = 3;
+    float respawnTimer = 0;
 
     Vector3 spawnPoint = new Vector3(1f, 0f, 35f);
 
@@ -46,25 +50,38 @@ public class EnemyMovement : MonoBehaviour
 
     void Update()
     {
-        if (playerGoal == false && GameObject.FindGameObjectsWithTag("GoalPrompt").Length > 0)
+        if (enemyHP <= 0)
         {
-            playerGoal = true;
-            agent.velocity = Vector3.zero; 
-            agent.ResetPath();
-        }
+            respawnTimer += Time.deltaTime;
+            Debug.Log("Cooldown: " + respawnTimer + " seconds");
 
-        if (playerFound == false && playerGoal == false) {
-            Debug.Log("LOOKING FOR PLAYER");
-            agent.SetDestination(player.position);
-        }
-
-        if (agent.velocity.sqrMagnitude < 0.05f)
-        {
-            animator.SetBool("Walking", false);
+            if (respawnTimer >= 5)
+            {   
+                ResetEnemy();
+            }
         }
         else
         {
+            if (playerGoal == false && GameObject.FindGameObjectsWithTag("GoalPrompt").Length > 0)
+            {
+                playerGoal = true;
+                agent.velocity = Vector3.zero; 
+                agent.ResetPath();
+            }
+
+            if (playerFound == false && playerGoal == false) {
+                Debug.Log("LOOKING FOR PLAYER");
+                agent.SetDestination(player.position);
+            }
+
+            if (agent.velocity.sqrMagnitude < 0.05f)
+            {
+                animator.SetBool("Walking", false);
+            }
+            else
+        {
             animator.SetBool("Walking", true);
+        }
         }
     }
 
@@ -77,10 +94,24 @@ public class EnemyMovement : MonoBehaviour
 
             caughtPrompt = Instantiate(catchPromptPrefab, canvas);
         }
+
+        if (collision.collider.tag == "Ball") {
+            enemyHP -= 1;
+            if (enemyHP <= 0)
+            {
+                agent.velocity = Vector3.zero; 
+                agent.ResetPath();
+                gameObject.SetActive(false);
+                audioController.PlayEnemyDeathSFX();
+            }
+        }
     }
 
     void ResetEnemy()
     {
+        gameObject.SetActive(true);
+        enemyHP = 3;
+        respawnTimer = 0;
         agent.velocity = Vector3.zero; 
         agent.ResetPath();
         agent.Warp(spawnPoint);

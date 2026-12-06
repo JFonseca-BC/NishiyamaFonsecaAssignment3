@@ -151,6 +151,56 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""ResetScore"",
+                    ""type"": ""Button"",
+                    ""id"": ""5bd02806-7f4f-48fc-9942-3af7b26b79c2"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""ToggleMusic"",
+                    ""type"": ""Button"",
+                    ""id"": ""cf0d441d-996a-45d3-8b95-f876d1fcf1bf"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""ToggleFog"",
+                    ""type"": ""Button"",
+                    ""id"": ""280ff8c7-c8df-4d51-b4c0-616ea262c670"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""ToggleFlashlight"",
+                    ""type"": ""Button"",
+                    ""id"": ""c12e812f-8846-48be-94df-543055d1b64c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""SwitchTimeOfDay"",
+                    ""type"": ""Button"",
+                    ""id"": ""5f5f6c20-86a1-4a3e-bde2-091e31f1bbbd"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -318,6 +368,61 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""Look (Gamepad)"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""565e587b-c912-4107-91ca-fab17d15113b"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ResetScore"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e60f564e-ac2a-424d-816e-9d75953ed27c"",
+                    ""path"": ""<Keyboard>/m"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToggleMusic"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""45c000a1-5c93-47c9-877a-9e2a0d69a8d9"",
+                    ""path"": ""<Keyboard>/n"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToggleFog"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""fcf8fda9-54ab-445c-8501-af7e466016d8"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToggleFlashlight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c6a3e012-09e5-4de2-a68f-88a4de81cbd2"",
+                    ""path"": ""<Keyboard>/l"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SwitchTimeOfDay"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -332,6 +437,11 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
         m_Player_Restart = m_Player.FindAction("Restart", throwIfNotFound: true);
         m_Player_TogglePhase = m_Player.FindAction("TogglePhase", throwIfNotFound: true);
+        m_Player_ResetScore = m_Player.FindAction("ResetScore", throwIfNotFound: true);
+        m_Player_ToggleMusic = m_Player.FindAction("ToggleMusic", throwIfNotFound: true);
+        m_Player_ToggleFog = m_Player.FindAction("ToggleFog", throwIfNotFound: true);
+        m_Player_ToggleFlashlight = m_Player.FindAction("ToggleFlashlight", throwIfNotFound: true);
+        m_Player_SwitchTimeOfDay = m_Player.FindAction("SwitchTimeOfDay", throwIfNotFound: true);
     }
 
     ~@PlayerInputActions()
@@ -418,6 +528,11 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Sprint;
     private readonly InputAction m_Player_Restart;
     private readonly InputAction m_Player_TogglePhase;
+    private readonly InputAction m_Player_ResetScore;
+    private readonly InputAction m_Player_ToggleMusic;
+    private readonly InputAction m_Player_ToggleFog;
+    private readonly InputAction m_Player_ToggleFlashlight;
+    private readonly InputAction m_Player_SwitchTimeOfDay;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -453,6 +568,26 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/TogglePhase".
         /// </summary>
         public InputAction @TogglePhase => m_Wrapper.m_Player_TogglePhase;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ResetScore".
+        /// </summary>
+        public InputAction @ResetScore => m_Wrapper.m_Player_ResetScore;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ToggleMusic".
+        /// </summary>
+        public InputAction @ToggleMusic => m_Wrapper.m_Player_ToggleMusic;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ToggleFog".
+        /// </summary>
+        public InputAction @ToggleFog => m_Wrapper.m_Player_ToggleFog;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ToggleFlashlight".
+        /// </summary>
+        public InputAction @ToggleFlashlight => m_Wrapper.m_Player_ToggleFlashlight;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SwitchTimeOfDay".
+        /// </summary>
+        public InputAction @SwitchTimeOfDay => m_Wrapper.m_Player_SwitchTimeOfDay;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -497,6 +632,21 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @TogglePhase.started += instance.OnTogglePhase;
             @TogglePhase.performed += instance.OnTogglePhase;
             @TogglePhase.canceled += instance.OnTogglePhase;
+            @ResetScore.started += instance.OnResetScore;
+            @ResetScore.performed += instance.OnResetScore;
+            @ResetScore.canceled += instance.OnResetScore;
+            @ToggleMusic.started += instance.OnToggleMusic;
+            @ToggleMusic.performed += instance.OnToggleMusic;
+            @ToggleMusic.canceled += instance.OnToggleMusic;
+            @ToggleFog.started += instance.OnToggleFog;
+            @ToggleFog.performed += instance.OnToggleFog;
+            @ToggleFog.canceled += instance.OnToggleFog;
+            @ToggleFlashlight.started += instance.OnToggleFlashlight;
+            @ToggleFlashlight.performed += instance.OnToggleFlashlight;
+            @ToggleFlashlight.canceled += instance.OnToggleFlashlight;
+            @SwitchTimeOfDay.started += instance.OnSwitchTimeOfDay;
+            @SwitchTimeOfDay.performed += instance.OnSwitchTimeOfDay;
+            @SwitchTimeOfDay.canceled += instance.OnSwitchTimeOfDay;
         }
 
         /// <summary>
@@ -526,6 +676,21 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @TogglePhase.started -= instance.OnTogglePhase;
             @TogglePhase.performed -= instance.OnTogglePhase;
             @TogglePhase.canceled -= instance.OnTogglePhase;
+            @ResetScore.started -= instance.OnResetScore;
+            @ResetScore.performed -= instance.OnResetScore;
+            @ResetScore.canceled -= instance.OnResetScore;
+            @ToggleMusic.started -= instance.OnToggleMusic;
+            @ToggleMusic.performed -= instance.OnToggleMusic;
+            @ToggleMusic.canceled -= instance.OnToggleMusic;
+            @ToggleFog.started -= instance.OnToggleFog;
+            @ToggleFog.performed -= instance.OnToggleFog;
+            @ToggleFog.canceled -= instance.OnToggleFog;
+            @ToggleFlashlight.started -= instance.OnToggleFlashlight;
+            @ToggleFlashlight.performed -= instance.OnToggleFlashlight;
+            @ToggleFlashlight.canceled -= instance.OnToggleFlashlight;
+            @SwitchTimeOfDay.started -= instance.OnSwitchTimeOfDay;
+            @SwitchTimeOfDay.performed -= instance.OnSwitchTimeOfDay;
+            @SwitchTimeOfDay.canceled -= instance.OnSwitchTimeOfDay;
         }
 
         /// <summary>
@@ -608,5 +773,40 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnTogglePhase(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ResetScore" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnResetScore(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ToggleMusic" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnToggleMusic(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ToggleFog" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnToggleFog(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ToggleFlashlight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnToggleFlashlight(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SwitchTimeOfDay" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSwitchTimeOfDay(InputAction.CallbackContext context);
     }
 }

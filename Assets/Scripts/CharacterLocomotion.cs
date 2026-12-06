@@ -14,13 +14,21 @@ public class CharacterLocomotion : MonoBehaviour
     [SerializeField] GameObject cameraObject;
     CinemachinePanTilt panTilt;
 
+    [Header("Controllers")]
+    [SerializeField] AudioController audioController;
+    [SerializeField] MazeStateManager mazeStateManager;
+
     Collider playerCollider;
     LayerMask wallMask;
     Animator animator;
     InputAction moveAction;
     InputAction sprintAction;
     InputAction phaseAction;
-    InputAction restartAction;
+    InputAction ResetScoreAction;
+    InputAction ToggleMusicAction;
+    InputAction ToggleFogAction;
+    InputAction FlashlightAction;
+    InputAction TimeOfDayAction;
 
     Vector2 input;
     Vector3 spawnPoint = new Vector3(1f, 0f, -8f);
@@ -40,6 +48,12 @@ public class CharacterLocomotion : MonoBehaviour
         sprintAction = playerMap.FindAction("Sprint");
         phaseAction = playerMap.FindAction("TogglePhase");
 
+        ResetScoreAction = playerMap.FindAction("ResetScore");
+        ToggleMusicAction = playerMap.FindAction("ToggleMusic");
+        ToggleFogAction = playerMap.FindAction("ToggleFog");
+        FlashlightAction = playerMap.FindAction("ToggleFlashlight");
+        TimeOfDayAction = playerMap.FindAction("SwitchTimeOfDay");
+
         panTilt = cameraObject?.GetComponent<CinemachinePanTilt>();
     }
 
@@ -49,6 +63,11 @@ public class CharacterLocomotion : MonoBehaviour
         moveAction?.Enable();
         sprintAction?.Enable();
         phaseAction?.Enable();
+        ResetScoreAction?.Enable();
+        ToggleMusicAction?.Enable();
+        ToggleFogAction?.Enable();
+        FlashlightAction?.Enable();
+        TimeOfDayAction?.Enable();
         ResetManager.OnReset += ResetPlayer;
     }
 
@@ -58,6 +77,11 @@ public class CharacterLocomotion : MonoBehaviour
         moveAction?.Disable();
         sprintAction?.Disable();
         phaseAction?.Disable();
+        ResetScoreAction?.Disable();
+        ToggleMusicAction?.Disable();
+        ToggleFogAction?.Disable();
+        FlashlightAction?.Disable();
+        TimeOfDayAction?.Disable();
         ResetManager.OnReset -= ResetPlayer;
     }
 
@@ -94,6 +118,31 @@ public class CharacterLocomotion : MonoBehaviour
                     playerCollider.excludeLayers = ~wallMask;
                 }
             }
+        }
+
+        if (ResetScoreAction.WasPressedThisFrame())
+        {
+            mazeStateManager.ResetScore();
+        }
+
+        if (ToggleMusicAction.WasPressedThisFrame())
+        {
+            audioController.ToggleLevelMusic();
+        }
+
+        if (ToggleFogAction.WasPressedThisFrame())
+        {
+            mazeStateManager.ToggleFog();
+        }
+
+        if (FlashlightAction.WasPressedThisFrame())
+        {
+            mazeStateManager.ToggleFlashlight();
+        }
+
+        if (TimeOfDayAction.WasPressedThisFrame())
+        {
+            mazeStateManager.SwitchDayNight();
         }
     }
 

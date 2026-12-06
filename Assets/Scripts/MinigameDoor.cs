@@ -6,6 +6,7 @@ public class MinigameDoor : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            other.transform.Translate(0, 0, -2f);
             UnityEngine.SceneManagement.SceneManager.LoadScene("PongGame");
         }
     }

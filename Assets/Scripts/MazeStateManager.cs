@@ -9,13 +9,23 @@ public class MazeStateManager : MonoBehaviour
 {
     public int currentScore = 0;
     public Transform playerCharacter;
-   
-   [Header("Controllers")]
+
+    [Header("Controllers")]
     public GameObject fpCam;
     public AudioController AudioController;
 
+    [Header("Fullscreen Shader & Skyboxes")]
+    public Material fullScreenEffectsMaterial;
+    public Material daySkybox;
+    public Material nightSkybox;
+    [SerializeField] private string minigameSceneName = "PongGame";
+
     const string fileName = "/mazestate.dat";
     public static MazeStateManager instance;
+
+    private static readonly int IsNightID = Shader.PropertyToID("_IsNight");
+    private static readonly int FogOnID = Shader.PropertyToID("_FogOn");
+    private static readonly int FlashlightOnID = Shader.PropertyToID("_FlashlightOn");
 
     private MazeData loadedData;
 
@@ -37,6 +47,7 @@ public class MazeStateManager : MonoBehaviour
             // Hand the newly loaded scene's references to the persistent manager
             instance.playerCharacter = playerCharacter;
             instance.fpCam = fpCam;
+            instance.AudioController = AudioController;
             Destroy(gameObject);
         }
     }
@@ -46,12 +57,21 @@ public class MazeStateManager : MonoBehaviour
         if (instance == this)
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
+            ResetShaderEffects();
         }
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (scene.name == minigameSceneName)
+        {
+            // Keep Pong clean without overwriting the saved maze state
+            ResetShaderEffects();
+            return;
+        }
+
         ApplySavedTransform();
+        ApplyAllEnvironmentVisuals();
     }
 
     [Serializable]
@@ -64,6 +84,11 @@ public class MazeStateManager : MonoBehaviour
         public bool hasSavedPanTilt;
         public float panValue;
         public float tiltValue;
+
+        public bool hasSavedEnvironment;
+        public bool isDaytime;
+        public bool isFoggy;
+        public bool flashlightOn;
     }
 
     public void LoadState()
@@ -78,6 +103,13 @@ public class MazeStateManager : MonoBehaviour
             {
                 loadedData = (MazeData)bf.Deserialize(fs);
                 currentScore = loadedData.savedScore;
+
+                if (loadedData.hasSavedEnvironment)
+                {
+                    isDaytime = loadedData.isDaytime;
+                    isFoggy = loadedData.isFoggy;
+                    flashlightOn = loadedData.flashlightOn;
+                }
             }
         }
         catch (Exception e)
@@ -129,6 +161,11 @@ public class MazeStateManager : MonoBehaviour
             data.tiltValue = panTilt.TiltAxis.Value;
         }
 
+        data.hasSavedEnvironment = true;
+        data.isDaytime = isDaytime;
+        data.isFoggy = isFoggy;
+        data.flashlightOn = flashlightOn;
+
         loadedData = data;
 
         BinaryFormatter bf = new BinaryFormatter();
@@ -143,6 +180,7 @@ public class MazeStateManager : MonoBehaviour
         if (instance == this)
         {
             SaveState();
+            ResetShaderEffects();
         }
     }
 
@@ -178,20 +216,75 @@ public class MazeStateManager : MonoBehaviour
     public void SwitchDayNight()
     {
         isDaytime = !isDaytime;
-        // TODO: Implement day/night logic
-        AudioController.SwitchMusic();
+        ApplyDayNightVisuals();
+
+        if (AudioController != null)
+        {
+            AudioController.SwitchMusic();
+        }
+
+        SaveState();
     }
 
     public void ToggleFog()
     {
         isFoggy = !isFoggy;
-        // TODO: Implement fog logic
+        ApplyFogVisuals();
         // TODO: Implement fog music volume adjustment
+        SaveState();
     }
 
     public void ToggleFlashlight()
     {
         flashlightOn = !flashlightOn;
-        // TODO: Implement flashlight logic
+        ApplyFlashlightVisuals();
+        SaveState();
+    }
+
+    private void ApplyAllEnvironmentVisuals()
+    {
+        ApplyDayNightVisuals();
+        ApplyFogVisuals();
+        ApplyFlashlightVisuals();
+    }
+
+    private void ApplyDayNightVisuals()
+    {
+        if (fullScreenEffectsMaterial != null)
+        {
+            fullScreenEffectsMaterial.SetFloat(IsNightID, isDaytime ? 0f : 1f);
+        }
+
+        Material targetSkybox = isDaytime ? daySkybox : nightSkybox;
+        if (targetSkybox != null)
+        {
+            RenderSettings.skybox = targetSkybox;
+            DynamicGI.UpdateEnvironment();
+        }
+    }
+
+    private void ApplyFogVisuals()
+    {
+        if (fullScreenEffectsMaterial != null)
+        {
+            fullScreenEffectsMaterial.SetFloat(FogOnID, isFoggy ? 1f : 0f);
+        }
+    }
+
+    private void ApplyFlashlightVisuals()
+    {
+        if (fullScreenEffectsMaterial != null)
+        {
+            fullScreenEffectsMaterial.SetFloat(FlashlightOnID, flashlightOn ? 1f : 0f);
+        }
+    }
+
+    private void ResetShaderEffects()
+    {
+        if (fullScreenEffectsMaterial == null) return;
+
+        fullScreenEffectsMaterial.SetFloat(IsNightID, 0f);
+        fullScreenEffectsMaterial.SetFloat(FogOnID, 0f);
+        fullScreenEffectsMaterial.SetFloat(FlashlightOnID, 0f);
     }
 }

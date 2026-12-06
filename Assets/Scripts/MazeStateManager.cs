@@ -22,6 +22,7 @@ public class MazeStateManager : MonoBehaviour
 
     const string fileName = "/mazestate.dat";
     public static MazeStateManager instance;
+    public static event Action<int> OnScoreChanged;
 
     private static readonly int IsNightID = Shader.PropertyToID("_IsNight");
     private static readonly int FogOnID = Shader.PropertyToID("_FogOn");
@@ -61,18 +62,18 @@ public class MazeStateManager : MonoBehaviour
         }
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+   private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+{
+    if (scene.name == minigameSceneName)
     {
-        if (scene.name == minigameSceneName)
-        {
-            // Keep Pong clean without overwriting the saved maze state
-            ResetShaderEffects();
-            return;
-        }
-
-        ApplySavedTransform();
-        ApplyAllEnvironmentVisuals();
+        ResetShaderEffects();
+        return;
     }
+
+    ApplySavedTransform();
+    ApplyAllEnvironmentVisuals();
+    OnScoreChanged?.Invoke(currentScore);
+}
 
     [Serializable]
     class MazeData
@@ -201,6 +202,7 @@ public class MazeStateManager : MonoBehaviour
     {
         currentScore = num;
         SaveState();
+        OnScoreChanged?.Invoke(currentScore);
     }
 
     public void ScoreIncrement()
@@ -297,5 +299,27 @@ public class MazeStateManager : MonoBehaviour
         fullScreenEffectsMaterial.SetFloat(IsNightID, 0f);
         fullScreenEffectsMaterial.SetFloat(FogOnID, 0f);
         fullScreenEffectsMaterial.SetFloat(FlashlightOnID, 0f);
+    }
+
+    [ContextMenu("Log Save File Path")]
+    public void LogSaveFilePath()
+    {
+        Debug.Log("Save file path: " + Application.persistentDataPath + fileName);
+    }
+
+    [ContextMenu("Delete Save File")]
+    public void DeleteSaveFile()
+    {
+        string path = Application.persistentDataPath + fileName;
+        if (File.Exists(path))
+        {
+            File.Delete(path);
+            loadedData = null;
+            Debug.Log("Deleted save file: " + path);
+        }
+        else
+        {
+            Debug.Log("No save file found at: " + path);
+        }
     }
 }

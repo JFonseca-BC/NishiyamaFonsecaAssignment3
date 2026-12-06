@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MinigameDoor : MonoBehaviour
 {
@@ -7,7 +8,8 @@ public class MinigameDoor : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             other.transform.Translate(0, 0, -2f);
-            UnityEngine.SceneManagement.SceneManager.LoadScene("PongGame");
+            MazeStateManager.instance?.SaveState();
+            SceneManager.LoadScene("PongGame");
         }
     }
 }

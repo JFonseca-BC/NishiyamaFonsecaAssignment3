@@ -10,6 +10,7 @@ public class AudioController : MonoBehaviour
     public AudioSource collisionSFX;
     public AudioSource walkingSFX;
     public AudioSource enemyDeathSFX;
+    public AudioSource enemyRespawnSFX;
     public float fadeDuration = 1.0f;
 
     [Header("Proximity Volume Settings")]
@@ -120,6 +121,11 @@ public class AudioController : MonoBehaviour
     public void PlayEnemyDeathSFX()
     {
         enemyDeathSFX?.Play();
+    }
+
+    public void PlayEnemyRespawnSFX()
+    {
+        enemyRespawnSFX?.Play();
     }
 
     public void UpdateWalkingSFX(bool isMoving, bool isSprinting)

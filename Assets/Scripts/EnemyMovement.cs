@@ -58,6 +58,7 @@ public class EnemyMovement : MonoBehaviour
             if (respawnTimer >= 5)
             {   
                 ResetEnemy();
+                audioController.PlayEnemyRespawnSFX();
             }
         }
         else

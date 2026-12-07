@@ -7,6 +7,8 @@ TagManager:
   - GoalPrompt
   - CaughtPrompt
   - Wall
+  - Ball
+  - Enemy
   layers:
   - Default
   - TransparentFX

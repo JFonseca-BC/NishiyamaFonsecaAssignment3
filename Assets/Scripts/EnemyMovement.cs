@@ -17,7 +17,6 @@ public class EnemyMovement : MonoBehaviour
     bool playerFound = false;
     bool playerGoal = false;
     int enemyHP = 3;
-    float respawnTimer = 0;
 
     Vector3 spawnPoint = new Vector3(1f, 0f, 35f);
 
@@ -25,6 +24,7 @@ public class EnemyMovement : MonoBehaviour
     {
         canvas = GameObject.Find("Canvas").transform;
         player = GameObject.Find("Player").transform;
+        audioController = GameObject.Find("AudioController").GetComponent<AudioController>();
 
         animator = GetComponent<Animator>();
         agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
@@ -50,39 +50,24 @@ public class EnemyMovement : MonoBehaviour
 
     void Update()
     {
-        if (enemyHP <= 0)
+        if (playerGoal == false && GameObject.FindGameObjectsWithTag("GoalPrompt").Length > 0)
         {
-            respawnTimer += Time.deltaTime;
-            Debug.Log("Cooldown: " + respawnTimer + " seconds");
+            playerGoal = true;
+            agent.velocity = Vector3.zero; 
+            agent.ResetPath();
+        }
 
-            if (respawnTimer >= 5)
-            {   
-                ResetEnemy();
-                audioController.PlayEnemyRespawnSFX();
-            }
+        if (playerFound == false && playerGoal == false) {
+            agent.SetDestination(player.position);
+        }
+
+        if (agent.velocity.sqrMagnitude < 0.05f)
+        {
+            animator.SetBool("Walking", false);
         }
         else
         {
-            if (playerGoal == false && GameObject.FindGameObjectsWithTag("GoalPrompt").Length > 0)
-            {
-                playerGoal = true;
-                agent.velocity = Vector3.zero; 
-                agent.ResetPath();
-            }
-
-            if (playerFound == false && playerGoal == false) {
-                Debug.Log("LOOKING FOR PLAYER");
-                agent.SetDestination(player.position);
-            }
-
-            if (agent.velocity.sqrMagnitude < 0.05f)
-            {
-                animator.SetBool("Walking", false);
-            }
-            else
-        {
             animator.SetBool("Walking", true);
-        }
         }
     }
 
@@ -102,8 +87,8 @@ public class EnemyMovement : MonoBehaviour
             {
                 agent.velocity = Vector3.zero; 
                 agent.ResetPath();
-                gameObject.SetActive(false);
                 audioController.PlayEnemyDeathSFX();
+                Destroy(gameObject);
             }
         }
     }
@@ -112,7 +97,6 @@ public class EnemyMovement : MonoBehaviour
     {
         gameObject.SetActive(true);
         enemyHP = 3;
-        respawnTimer = 0;
         agent.velocity = Vector3.zero; 
         agent.ResetPath();
         agent.Warp(spawnPoint);

@@ -201,6 +201,16 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""ThrowBall"",
+                    ""type"": ""Button"",
+                    ""id"": ""bf083f38-b216-4dfe-b17d-ade47f03608c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -434,6 +444,28 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""SwitchTimeOfDay"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c66cb473-fb50-490e-ac0c-3180810c3beb"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ThrowBall"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""90bbc1e6-a378-4816-9b90-0fc5116f246d"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ThrowBall"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -453,6 +485,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_Player_ToggleFog = m_Player.FindAction("ToggleFog", throwIfNotFound: true);
         m_Player_ToggleFlashlight = m_Player.FindAction("ToggleFlashlight", throwIfNotFound: true);
         m_Player_SwitchTimeOfDay = m_Player.FindAction("SwitchTimeOfDay", throwIfNotFound: true);
+        m_Player_ThrowBall = m_Player.FindAction("ThrowBall", throwIfNotFound: true);
     }
 
     ~@PlayerInputActions()
@@ -544,6 +577,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_ToggleFog;
     private readonly InputAction m_Player_ToggleFlashlight;
     private readonly InputAction m_Player_SwitchTimeOfDay;
+    private readonly InputAction m_Player_ThrowBall;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -599,6 +633,10 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/SwitchTimeOfDay".
         /// </summary>
         public InputAction @SwitchTimeOfDay => m_Wrapper.m_Player_SwitchTimeOfDay;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/ThrowBall".
+        /// </summary>
+        public InputAction @ThrowBall => m_Wrapper.m_Player_ThrowBall;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -658,6 +696,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @SwitchTimeOfDay.started += instance.OnSwitchTimeOfDay;
             @SwitchTimeOfDay.performed += instance.OnSwitchTimeOfDay;
             @SwitchTimeOfDay.canceled += instance.OnSwitchTimeOfDay;
+            @ThrowBall.started += instance.OnThrowBall;
+            @ThrowBall.performed += instance.OnThrowBall;
+            @ThrowBall.canceled += instance.OnThrowBall;
         }
 
         /// <summary>
@@ -702,6 +743,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @SwitchTimeOfDay.started -= instance.OnSwitchTimeOfDay;
             @SwitchTimeOfDay.performed -= instance.OnSwitchTimeOfDay;
             @SwitchTimeOfDay.canceled -= instance.OnSwitchTimeOfDay;
+            @ThrowBall.started -= instance.OnThrowBall;
+            @ThrowBall.performed -= instance.OnThrowBall;
+            @ThrowBall.canceled -= instance.OnThrowBall;
         }
 
         /// <summary>
@@ -819,5 +863,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSwitchTimeOfDay(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ThrowBall" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnThrowBall(InputAction.CallbackContext context);
     }
 }

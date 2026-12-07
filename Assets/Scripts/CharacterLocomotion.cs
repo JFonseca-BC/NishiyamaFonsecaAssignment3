@@ -18,6 +18,9 @@ public class CharacterLocomotion : MonoBehaviour
     [SerializeField] AudioController audioController;
     [SerializeField] MazeStateManager mazeStateManager;
 
+    
+    [SerializeField] GameObject ballPrefab;
+
     Collider playerCollider;
     LayerMask wallMask;
     Animator animator;
@@ -29,6 +32,7 @@ public class CharacterLocomotion : MonoBehaviour
     InputAction ToggleFogAction;
     InputAction FlashlightAction;
     InputAction TimeOfDayAction;
+    InputAction ThrowBallAction;
 
     Vector2 input;
     Vector3 spawnPoint = new Vector3(1f, 0f, -8f);
@@ -53,6 +57,7 @@ public class CharacterLocomotion : MonoBehaviour
         ToggleFogAction = playerMap.FindAction("ToggleFog");
         FlashlightAction = playerMap.FindAction("ToggleFlashlight");
         TimeOfDayAction = playerMap.FindAction("SwitchTimeOfDay");
+        ThrowBallAction = playerMap.FindAction("ThrowBall");
 
         panTilt = cameraObject?.GetComponent<CinemachinePanTilt>();
     }
@@ -68,6 +73,7 @@ public class CharacterLocomotion : MonoBehaviour
         ToggleFogAction?.Enable();
         FlashlightAction?.Enable();
         TimeOfDayAction?.Enable();
+        ThrowBallAction?.Enable();
         ResetManager.OnReset += ResetPlayer;
     }
 
@@ -82,6 +88,7 @@ public class CharacterLocomotion : MonoBehaviour
         ToggleFogAction?.Disable();
         FlashlightAction?.Disable();
         TimeOfDayAction?.Disable();
+        ThrowBallAction?.Disable();
         ResetManager.OnReset -= ResetPlayer;
 
         audioController?.UpdateWalkingSFX(false, false);
@@ -154,6 +161,12 @@ public class CharacterLocomotion : MonoBehaviour
         {
             stateManager?.SwitchDayNight();
         }
+
+        if (ThrowBallAction.WasPressedThisFrame())
+        {
+            Debug.Log("BALL THROWN");
+            ThrowBall();
+        }
     }
 
 
@@ -180,5 +193,13 @@ public class CharacterLocomotion : MonoBehaviour
             panTilt.PanAxis.Value = 0f;
             panTilt.TiltAxis.Value = 0f;
         }
+    }
+
+    void ThrowBall()
+    {
+        Vector3 spawnPos = transform.position + (transform.up * 2f) + (transform.forward * 1.2f);
+
+        Rigidbody ball = Instantiate(ballPrefab, spawnPos, Quaternion.identity).GetComponent<Rigidbody>();
+        ball.AddForce(transform.forward * 5f, ForceMode.Impulse);
     }
 }

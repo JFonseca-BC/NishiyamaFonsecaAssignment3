@@ -9,7 +9,9 @@
 
 ## Controls
 Maze
-- `WASD`: Movement
+- `WASD`/`Left-Stick`: Movement
+- `Mouse`/`Right-Stick`: Camera
+- `LMB`/`RT`/`R2`: Throw Ball
 - `R`/`START`: Restart
 - `C`/`Pad-Down`: Toggle Phase
 - `M`: Toggle Music

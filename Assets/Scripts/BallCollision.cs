@@ -16,7 +16,7 @@ public class BallCollision : MonoBehaviour
     void Update()
     {
         despawnTimer += Time.deltaTime;
-        if(despawnTimer >= 10f)
+        if(despawnTimer >= 5f)
         {
             Destroy(gameObject);
         }

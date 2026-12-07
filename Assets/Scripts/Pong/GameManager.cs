@@ -94,11 +94,11 @@ public class GameManager : MonoBehaviour
     {
         if (buttonText.Contains("5"))
         {
-            winningScore = 3;
+            winningScore = 5;
         }
         else if (buttonText.Contains("9"))
         {
-            winningScore = 5;
+            winningScore = 9;
         }
 
         scoreOptionsCanvas.SetActive(false);
